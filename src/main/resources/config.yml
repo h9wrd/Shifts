@@ -1,0 +1,345 @@
+# Shifts Configuration
+timezone: "Asia/Shanghai"
+default-language: "en"
+
+grace-period:
+  enabled: true
+  duration-hours: 72
+  disable-pvp: true
+  fire-resistance: true
+  lock-dimensions: true
+  overworld-keep-inventory: true
+
+end-unlock:
+  enabled: true
+  # Target unlock date/time in configured timezone (yyyy-MM-dd HH:mm)
+  unlock-at: "2026-12-04 22:00"
+
+phone:
+  voice-reminders:
+    enabled: true
+    cooldown-seconds: 60
+    silent-mic-seconds: 20
+    proximity-range: 36.0
+
+events:
+  # Duration in hours for each daily event rotation (00:00 -> next day 00:00 in configured timezone)
+  duration-hours: 24
+  # Chance (0.0 to 1.0) to activate two distinct events simultaneously (70%)
+  dual-event-chance: 0.70
+  # Chance (0.0 to 1.0) to activate three distinct events simultaneously (30%)
+  triple-event-chance: 0.30
+  # Scheduler check interval in seconds (default: 30)
+  check-interval-seconds: 30
+
+  lifesteal:
+    enabled: true
+    health-delta: 2.0
+    max-health-cap: 40.0
+    min-health-floor: 14.0
+
+  villager:
+    enabled: true
+
+  double-drop:
+    enabled: true
+    chance: 0.30
+    include-ancient-debris: true
+
+  rush:
+    enabled: true
+    speed-amplifier: 0
+    haste-amplifier: 0
+
+  double-xp:
+    enabled: true
+    multiplier: 2.0
+
+  feather-leap:
+    enabled: true
+    jump-amplifier: 1
+    no-fall-damage: true
+
+  mob-loot:
+    enabled: true
+    double-chance: 0.50
+
+  auto-smelt:
+    enabled: true
+    include-ancient-debris: true
+
+  lucky-fishing:
+    enabled: true
+    bonus-treasure-chance: 0.25
+
+  bountiful-harvest:
+    enabled: true
+    twin-baby-chance: 0.50
+
+  hero-deals:
+    enabled: true
+    hero-amplifier: 2
+
+  ocean-blessing:
+    enabled: true
+
+  treasure-hunter:
+    enabled: true
+    luck-amplifier: 1
+    token-drop-multiplier: 2.0
+
+  endless-feast:
+    enabled: true
+
+  blood-moon:
+    enabled: true
+    bounty-chance: 0.25
+
+  timber:
+    enabled: true
+    max-logs: 64
+
+  vein-miner:
+    enabled: true
+    max-blocks: 24
+
+  master-forge:
+    enabled: true
+    anvil-cost-multiplier: 0.50
+    max-anvil-cost: 35
+
+  spawner-heist:
+    enabled: true
+
+  sky-glider:
+    enabled: true
+    free-rocket-chance: 0.50
+
+  magnet:
+    enabled: true
+    durability-save-chance: 0.50
+
+  mcmmo-surge:
+    enabled: true
+    multiplier: 2.0
+
+  flamewalker:
+    enabled: true
+    bonus-drop-chance: 0.50
+
+  spelunker:
+    enabled: true
+    underground-y: 50
+
+  builder:
+    enabled: true
+    free-block-chance: 0.20
+
+  alchemist:
+    enabled: true
+    duration-multiplier: 1.50
+    free-drink-chance: 0.35
+
+  sharpshooter:
+    enabled: true
+    pve-damage-multiplier: 1.25
+    tipped-save-chance: 0.50
+
+  soul-mend:
+    enabled: true
+    repair-amount: 3
+
+combat:
+  disable-mace-pvp: true
+  disable-cpvp: true
+  disable-anchor-pvp: true
+  mace-notice-cooldown-ms: 1500
+
+chat:
+  party-prefix-enabled: true
+  tablist-party-tag-enabled: true
+
+party-benefits:
+  enabled: true
+  # Party level required to enter any custom #RRGGBB hex tag color
+  custom-hex-unlock-level: 20
+  # Camera / chunk limits scale smoothly with mcMMO Party Level (Lv.1 -> Lv.80, max 300 chunks)
+  levels:
+    1:
+      max-per-player: 5
+      max-per-group: 30
+    5:
+      max-per-player: 6
+      max-per-group: 45
+    8:
+      max-per-player: 6
+      max-per-group: 55
+    10:
+      max-per-player: 7
+      max-per-group: 70
+    15:
+      max-per-player: 8
+      max-per-group: 90
+    20:
+      max-per-player: 9
+      max-per-group: 120
+    30:
+      max-per-player: 10
+      max-per-group: 160
+    40:
+      max-per-player: 12
+      max-per-group: 200
+    50:
+      max-per-player: 14
+      max-per-group: 235
+    65:
+      max-per-player: 16
+      max-per-group: 265
+    80:
+      max-per-player: 20
+      max-per-group: 300
+
+discord:
+  enabled: true
+  # Discord webhook URL for Daily Shift, Grace Period, and End Unlock announcements
+  webhook-url: ""
+  ban-webhook-enabled: true
+  # Discord webhook URL for public ban announcements (/e admin banannounce)
+  ban-webhook-url: ""
+  admin-alert-webhook-enabled: true
+  # Discord webhook URL for staff-only alerts (/e admin staffalert & Discord age gate)
+  admin-alert-webhook-url: ""
+  # Optional Discord Role ID to ping on admin alerts (leave blank to disable pings)
+  admin-alert-ping-role-id: ""
+  age-gate:
+    enabled: true
+    # Minimum Discord account age (in days) required to join the server
+    min-account-age-days: 30
+    # Players on the vanilla whitelist bypass the age gate
+    whitelisted-bypass: true
+    # Send an alert to admin-alert-webhook-url when a too-new Discord account is blocked
+    alert-admin-webhook: true
+    # Player IGNs or UUIDs allowed to join even with a brand-new Discord account (case-insensitive)
+    bypass-players: []
+
+security-camera:
+  enabled: true
+  max-per-player: 5
+  max-per-group: 30
+  min-group-chunk-buffer: 3
+  require-adjacent-chunk: true
+  ignore-mcmmo-allies: true
+  entry-cooldown-seconds: 120
+  action-cooldown-seconds: 25
+  notify-entry: true
+  notify-break: true
+  notify-place: true
+  notify-container: true
+  explosion:
+    hit-damage: 1.5
+    max-blocks: 6
+    max-radius: 2.5
+    block-cooldown-seconds: 2.5
+  fire:
+    block-completely: false
+    hit-damage: 1.0
+    burn-cooldown-seconds: 5.0
+    spread-chance: 0.20
+  liquids:
+    block-outsider-lava: true
+    block-cross-border-flow: true
+    block-outsider-lavacast: true
+  durability:
+    soft-hits: 4
+    masonry-hits: 8
+    heavy-hits: 12
+    container-hits: 14
+    gate-hits: 16
+    bunker-hits: 4
+    door-hits: 28
+    metal-door-hits: 32
+    max-block-hits: 80
+    regen:
+      delay-seconds: 90
+      hits-per-minute: 3.0
+      camera-delay-seconds: 90
+      camera-hp-per-minute: 2.0
+  locks:
+    lock-containers: true
+    lock-doors: true
+    lock-switches: true
+    block-hopper-siphon: true
+    protect-door-support-block: true
+    anti-door-spam: true
+    max-connected-doors: 2
+  defenses:
+    enabled: true
+    per-chunk-cooldown-seconds: 600
+    level-2:
+      glowing-seconds: 12
+    level-3:
+      blindness-seconds: 5
+      mining-fatigue-seconds: 12
+      mining-fatigue-amplifier: 0
+      glowing-seconds: 15
+    level-4:
+      blindness-seconds: 7
+      mining-fatigue-seconds: 15
+      mining-fatigue-amplifier: 1
+      slowness-seconds: 6
+      slowness-amplifier: 0
+      glowing-seconds: 20
+      alarm-siren: true
+      alarm-siren-radius: 20.0
+      alarm-siren-cooldown-seconds: 15
+  tiers:
+    level-1:
+      multiplier: 1.0
+      camera-hp: 5
+    level-2:
+      cost-material: IRON_BLOCK
+      cost-amount: 4
+      extra-cost-material: GLOW_INK_SAC
+      extra-cost-amount: 4
+      multiplier: 1.5
+      camera-hp: 8
+    level-3:
+      cost-material: DIAMOND_BLOCK
+      cost-amount: 2
+      extra-cost-material: SCULK_SENSOR
+      extra-cost-amount: 2
+      multiplier: 2.0
+      camera-hp: 12
+    level-4:
+      cost-material: NETHERITE_INGOT
+      cost-amount: 1
+      extra-cost-material: ECHO_SHARD
+      extra-cost-amount: 1
+      multiplier: 2.5
+      camera-hp: 16
+  decay:
+    enabled: true
+    inactive-days: 14
+    first-reminder-days: 10
+    second-reminder-days: 13
+
+newbie-protection:
+  enabled: true
+  duration-minutes: 30
+  disable-pvp: true
+
+death-token:
+  chest-drop-enabled: true
+  chest-drop-chance: 0.0067
+
+world:
+  disable-locator-bar: true
+
+skill-mastery:
+  enabled: true
+
+links:
+  # Branding and links shown in sPhone, starter guide book, and Discord age-gate messages
+  server-name: "Shifts"
+  map-url: "https://map.example.com"
+  discord-url: "https://discord.example.com"

@@ -1,0 +1,44 @@
+name: Shifts
+version: '${version}'
+main: com.weeklyevents.ShiftsPlugin
+api-version: '1.21'
+description: Automated daily shifts, Grace Period, Death Safe Token, and combat balance.
+authors:
+  - Shifts
+softdepend:
+  - PlaceholderAPI
+  - TAB
+  - DiscordSRV
+  - mcMMO
+  - voicechat
+  - packetevents
+
+commands:
+  e:
+    description: Open your sPhone & Server Hub
+    aliases:
+      - shifts
+      - shift
+      - sphone
+      - phone
+    usage: /e <call|text|notes|skills|party|parties|top|cam|event|recipe|guide|grace|end|newbie|lang|help|admin>
+    permission: shifts.use
+  call:
+    description: Start a 1-on-1 or Group Voice Call using Simple Voice Chat
+    usage: /call <player|group|party|add|accept|decline|end>
+    permission: shifts.use
+  text:
+    description: Send a text message (online or offline) or open Messages
+    aliases:
+      - sms
+      - mail
+    usage: /text [player <message>]
+    permission: shifts.use
+
+permissions:
+  shifts.use:
+    description: Allows players to view Shifts information, recipe, and language settings.
+    default: true
+  shifts.admin:
+    description: Allows administrators to manage Shifts, grace period, tokens, and debug tools.
+    default: op
